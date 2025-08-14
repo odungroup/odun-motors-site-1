@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ODUN MOTORS — Quality Vehicles</title>
+  <meta name="description" content="ODUN MOTORS sources quality used vehicles from Japan to New Zealand. Finance options, inspections, and warranties available.">
+  <meta property="og:title" content="ODUN MOTORS — Quality Vehicles">
+  <meta property="og:description" content="Quality used vehicles imported from Japan.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://odungroup.co.nz/">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "ODUN MOTORS",
+    "image": "assets/img/og-image.png",
+    "url": "https://odungroup.co.nz/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Auckland",
+      "addressCountry": "NZ"
+    },
+    "openingHours": "Mo-Sa 10:00-18:00",
+    "telephone": "+64 00 000 0000",
+    "description": "Quality used vehicles imported from Japan. Finance and warranties available."
+  }
+  </script>
+</head>
+<body class="bg-surface text-body">
+  <header class="sticky top-0 bg-white/90 backdrop blur shadow-xs z-50">
+    <div class="container flex items-center justify-between py-3">
+      <a href="#" class="brand flex items-center gap-2">
+        <img src="assets/img/logo.svg" alt="ODUN MOTORS logo" class="h-8 w-8">
+        <span class="font-bold text-lg">ODUN MOTORS</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#inventory" class="link">Inventory</a>
+        <a href="#services" class="link">Services</a>
+        <a href="#about" class="link">About</a>
+        <a href="#contact" class="btn btn-primary">Contact</a>
+      </nav>
+      <button class="md:hidden btn btn-ghost" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+    <div class="mobile-nav hidden" id="mobileNav">
+      <a href="#inventory" class="mobile-link">Inventory</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <section class="hero grid place-items-center">
+    <div class="container grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="h1">Quality Vehicles, Fair Prices.</h1>
+        <p class="muted mt-3">We import hand-picked vehicles from Japan, with full inspection, finance options, and nationwide delivery across New Zealand.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#inventory" class="btn btn-primary">Browse Inventory</a>
+          <a href="#contact" class="btn btn-ghost">Get a Quote</a>
+        </div>
+        <ul class="mt-6 grid grid-cols-3 gap-3 text-sm">
+          <li class="badge">AA/VTNZ prep</li>
+          <li class="badge">Finance available</li>
+          <li class="badge">3–36 mo warranty</li>
+        </ul>
+      </div>
+      <div class="card p-0 overflow-hidden">
+        <img src="assets/img/hero.jpg" alt="Showroom vehicles">
+      </div>
+    </div>
+  </section>
+
+  <section id="inventory" class="section">
+    <div class="container">
+      <div class="flex items-end justify-between">
+        <h2 class="h2">Featured Inventory</h2>
+        <a href="#" class="link" onclick="filterAll()">View all</a>
+      </div>
+
+      <div class="filters mt-4 flex gap-2 flex-wrap">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="hybrid">Hybrid</button>
+        <button class="chip" data-filter="sedan">Sedan</button>
+        <button class="chip" data-filter="suv">SUV</button>
+        <button class="chip" data-filter="van">Van</button>
+      </div>
+
+      <div class="grid cards mt-6" id="inventoryGrid"></div>
+
+      <template id="carCard">
+        <article class="card car">
+          <img class="car-img" alt="Vehicle photo">
+          <div class="p-4">
+            <div class="flex items-center justify-between">
+              <h3 class="h3 car-title"></h3>
+              <span class="price"></span>
+            </div>
+            <p class="muted car-badges"></p>
+            <ul class="specs mt-3">
+              <li><strong>Year:</strong> <span class="year"></span></li>
+              <li><strong>Odo:</strong> <span class="odo"></span></li>
+              <li><strong>Fuel:</strong> <span class="fuel"></span></li>
+              <li><strong>Grade:</strong> <span class="grade"></span></li>
+            </ul>
+            <a class="btn btn-secondary w-full mt-4 inquire-btn" href="#contact">Enquire</a>
+          </div>
+        </article>
+      </template>
+
+      <script id="inventory-data" type="application/json">
+      [
+  {
+    "title": "Toyota Prius 2018 S Safety Plus",
+    "price": 18990,
+    "category": [
+      "hybrid",
+      "sedan"
+    ],
+    "year": 2018,
+    "odo": "68,500 km",
+    "fuel": "Hybrid",
+    "grade": "S",
+    "image": "assets/img/cars/prius.jpg"
+  },
+  {
+    "title": "Nissan Note e-POWER 2019 X",
+    "price": 13990,
+    "category": [
+      "hybrid",
+      "hatch"
+    ],
+    "year": 2019,
+    "odo": "55,200 km",
+    "fuel": "Hybrid",
+    "grade": "X",
+    "image": "assets/img/cars/note.jpg"
+  },
+  {
+    "title": "Toyota Alphard 2016 S C Package",
+    "price": 33990,
+    "category": [
+      "van"
+    ],
+    "year": 2016,
+    "odo": "92,100 km",
+    "fuel": "Petrol",
+    "grade": "S C",
+    "image": "assets/img/cars/alphard.jpg"
+  },
+  {
+    "title": "Mazda CX-5 2017 PROACTIV",
+    "price": 22990,
+    "category": [
+      "suv"
+    ],
+    "year": 2017,
+    "odo": "75,400 km",
+    "fuel": "Diesel",
+    "grade": "Proactiv",
+    "image": "assets/img/cars/cx5.jpg"
+  }
+]
+      </script>
+    </div>
+  </section>
+
+  <section id="services" class="section alt">
+    <div class="container grid md:grid-cols-3 gap-6">
+      <div class="card">
+        <h3 class="h3">Import & Compliance</h3>
+        <p class="muted mt-2">We handle inspections, shipping, and NZ compliance end-to-end. Transparency at every step.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">Finance</h3>
+        <p class="muted mt-2">Flexible finance solutions via trusted partners. Get pre-approved in minutes.</p>
+      </div>
+      <div class="card">
+        <h3 class="h3">Warranty</h3>
+        <p class="muted mt-2">Protect your investment with 3–36 month mechanical warranties.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="h2">About ODUN MOTORS</h2>
+        <p class="mt-3">We’re a boutique importer based in Auckland, focused on clean-grade vehicles and honest pricing. We buy from trusted Japanese auctions and suppliers only.</p>
+        <ul class="list mt-4">
+          <li>Hand-picked stock, verified history</li>
+          <li>Nationwide delivery</li>
+          <li>After-sales support</li>
+        </ul>
+      </div>
+      <div class="card p-0 overflow-hidden">
+        <img src="assets/img/about.jpg" alt="Team working with vehicles">
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="container grid md:grid-cols-2 gap-8">
+      <div>
+        <h2 class="h2">Get in touch</h2>
+        <p class="muted mt-2">Tell us what you’re looking for. We’ll get back to you within one business day.</p>
+        <form class="form mt-4" id="contactForm" action="mailto:info@odungroup.co.nz" method="post" enctype="text/plain">
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" required>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="Vehicle, budget, timeframe"></textarea>
+          </label>
+          <button class="btn btn-primary">Send</button>
+          <p class="muted text-xs mt-2">By sending, you agree to our <a href="#" class="link">privacy policy</a>.</p>
+        </form>
+      </div>
+      <div class="card p-0 overflow-hidden">
+        <iframe title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox=174.730%2C-36.920%2C174.840%2C-36.840&layer=mapnik" style="width:100%;height:100%;min-height:320px;border:0"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container flex items-center justify-between">
+      <p>© <span id="year"></span> ODUN MOTORS · All rights reserved</p>
+      <div class="flex gap-4">
+        <a href="#" class="link">Privacy</a>
+        <a href="#" class="link">Terms</a>
+      </div>
+    </div>
+    <p class="tiny muted mt-2 text-center">Built 2025-08-14</p>
+  </footer>
+</body>
+</html>
